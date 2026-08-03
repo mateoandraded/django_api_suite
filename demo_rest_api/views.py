@@ -26,6 +26,12 @@ class DemoRestApi(APIView):
 
 
 class DemoRestApiItem(APIView):
+    def get(self, request, id):
+        for item in data_list:
+            if item['id'] == id:
+                return Response(item, status=status.HTTP_200_OK)
+        return Response({'error': 'Dato no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
+
     def put(self, request, id):
         for item in data_list:
             if item['id'] == id:
